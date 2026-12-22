@@ -10,7 +10,7 @@ const format = (v) => {
   const m = d.length === 11 ? 7 : 6;
   return `${d.slice(0, 3)}-${d.slice(3, m)}-${d.slice(m)}`;
 };
-const btn = "w-full rounded-xl py-4 text-lg font-bold disabled:opacity-40";
+const btn = "rounded-2xl py-4 text-lg font-bold disabled:opacity-40";
 
 export default function Home() {
   const [data, setData] = useState(null);
@@ -78,39 +78,54 @@ export default function Home() {
   };
   const ahead = t ? t.ahead : data?.waiting;
 
+  const status = called ? "호출됨" : t ? "대기 중" : "접수 중";
+  const hide = (e) => (e.currentTarget.style.display = "none");
+
   return (
-    <main className={`min-h-screen ${called ? "bg-yellow-300 text-black" : ""}`}>
-      <div className="mx-auto max-w-md space-y-6 p-5 text-center">
-        <img src="/keyvisual.png" alt="" className="w-full rounded-xl" onError={(e) => (e.currentTarget.style.display = "none")} />
-        <h1 className="text-2xl font-black">E-SPORTS존 위닝 대기표</h1>
-        {t && <p className="text-8xl font-black tabular-nums">#{t.number}</p>}
-        {called ? (
-          <p role="alert" className="text-3xl font-black leading-snug motion-safe:animate-pulse">드디어 순서가 되었습니다! 지금 바로 E-SPORTS존으로 방문해 주세요!</p>
-        ) : (
-          <section className="border-y border-white/20 py-5">
-            <p className="text-lg">현재 대기 인원 <b className="text-3xl text-yellow-300">{data?.waiting ?? "-"}</b>명</p>
-            <p className="mt-2">예상 대기시간 {ahead == null ? "-" : t && ahead === 0 ? "곧 입장 예정" : `약 ${ahead * MIN}분`}</p>
-            <button onClick={load} className="mt-3 rounded-lg border px-4 py-2 text-sm">새로고침</button>
-          </section>
-        )}
-        {!t && data && (
-          <form onSubmit={issue} className="space-y-3">
-            <label className="block text-left font-bold">휴대폰 번호
-              <input required type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(format(e.target.value))} placeholder="010-0000-0000" className="mt-1 w-full rounded-xl p-4 text-xl text-black" />
-            </label>
-            <p className="text-left text-sm opacity-80">순서 호출 후 미방문 시 안내 전화 외에는 다른 용도로 사용하지 않습니다.</p>
-            <button disabled={busy || !/^01[016789]-\d{3,4}-\d{4}$/.test(phone)} className={`${btn} bg-yellow-300 text-black`}>번호표 발급</button>
-          </form>
-        )}
-        {t && (
-          <>
-            {!sound && <button onClick={unlock} className={`${btn} bg-black text-white`}>🔔 알림음 켜기</button>}
-            <p>호출 알림을 볼 수 있도록 틈틈이 확인해 주세요!</p>
-            <button onClick={cancel} className={`${btn} border border-current`}>대기 취소</button>
-          </>
-        )}
-        <p role="status">{msg}</p>
+    <main className="flex min-h-screen flex-col bg-[var(--kv-bg)]">
+      <img src="/kv-header.jpg" alt="E-SPORTS존 위닝" className="h-24 w-full object-cover sm:h-32" onError={hide} />
+      <div className="mx-auto w-full max-w-md px-4 py-5">
+        <div className="space-y-5 rounded-3xl bg-[var(--kv-card)] p-5 text-center text-[var(--kv-navy)] shadow-xl">
+          <h1 className="text-xl font-black">E-SPORTS존 위닝 대기표</h1>
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <p>현재 대기 <b className="text-2xl tabular-nums">{data?.waiting ?? "-"}</b>팀</p>
+            <span className="rounded-full bg-[var(--kv-gold)] px-3 py-1 text-sm font-bold">{status}</span>
+          </div>
+          <div className={`rounded-2xl py-4 ${called ? "bg-[var(--kv-gold)] px-3" : ""}`}>
+            <p>내 대기번호</p>
+            <p className="text-8xl font-black tabular-nums">{t ? `#${t.number}` : "-"}</p>
+            {called ? (
+              <p role="alert" className="mt-3 text-3xl font-black leading-snug motion-safe:animate-pulse">드디어 순서가 되었습니다! 지금 바로 E-SPORTS존으로 방문해 주세요!</p>
+            ) : (
+              <p>예상 대기시간 {ahead == null ? "-" : t && ahead === 0 ? "곧 입장 예정" : `약 ${ahead * MIN}분`}</p>
+            )}
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <button type="button" onClick={load} className={`${btn} border-2 border-[var(--kv-accent)] ${t ? "" : "order-1"}`}>새로고침</button>
+            {t ? (
+              <button type="button" onClick={cancel} className={`${btn} bg-[var(--kv-bg)] text-white`}>대기 취소</button>
+            ) : (
+              <button key="issue" type="submit" form="issue" disabled={!data || busy || !/^01[016789]-\d{3,4}-\d{4}$/.test(phone)} className={`${btn} order-2 bg-[var(--kv-bg)] text-white`}>번호표 발급</button>
+            )}
+          </div>
+          {!t && data && (
+            <form id="issue" onSubmit={issue} className="space-y-3 rounded-2xl bg-[color-mix(in_srgb,var(--kv-accent)_12%,white)] p-4 text-left">
+              <label className="block font-bold">휴대폰 번호
+                <input required type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(format(e.target.value))} placeholder="010-0000-0000" className="mt-1 w-full rounded-xl border border-[var(--kv-accent)] p-4 text-xl" />
+              </label>
+              <p className="text-sm">순서 호출 후 미방문 시 안내 전화 외에는 다른 용도로 사용하지 않습니다.</p>
+            </form>
+          )}
+          {t && (
+            <div className="space-y-3 rounded-2xl bg-[color-mix(in_srgb,var(--kv-gold)_25%,white)] p-4">
+              <p>호출 알림을 볼 수 있도록 틈틈이 확인해 주세요!</p>
+              {!sound && <button type="button" onClick={unlock} className={`${btn} w-full bg-[var(--kv-navy)] text-white`}>🔔 알림음 켜기</button>}
+            </div>
+          )}
+          <p role="status" className="text-sm text-red-700">{msg}</p>
+        </div>
       </div>
+      <img src="/kv-footer.jpg" alt="" className="mt-auto max-h-48 w-full object-contain" onError={hide} />
     </main>
   );
 }
