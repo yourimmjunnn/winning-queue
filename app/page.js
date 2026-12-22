@@ -83,7 +83,6 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen flex-col bg-[var(--kv-bg)]">
-      <img src="/kv-header.jpg" alt="E-SPORTS존 위닝" className="block h-auto w-full" onError={hide} />
       <div className="mx-auto w-full max-w-md px-4 py-5">
         <div className="space-y-5 rounded-3xl bg-[var(--kv-card)] p-5 text-center text-[var(--kv-navy)] shadow-xl">
           <h1 className="text-xl font-black">E-SPORTS존 위닝 대기표</h1>
@@ -110,7 +109,7 @@ export default function Home() {
           </div>
           {!t && data && (
             <form id="issue" onSubmit={issue} className="space-y-3 rounded-2xl bg-[color-mix(in_srgb,var(--kv-accent)_12%,white)] p-4 text-left">
-              <label className="block font-bold">휴대폰 번호
+              <label className="block w-full text-center font-bold">휴대폰 번호
                 <input required type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(format(e.target.value))} placeholder="010-0000-0000" className="mt-1 w-full rounded-xl border border-[var(--kv-accent)] p-4 text-xl" />
               </label>
               <p className="text-sm">순서 호출 후 미방문 시 안내 전화 외에는 다른 용도로 사용하지 않습니다.</p>
