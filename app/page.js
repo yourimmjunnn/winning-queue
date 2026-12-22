@@ -82,9 +82,10 @@ export default function Home() {
   const hide = (e) => (e.currentTarget.style.display = "none");
 
   return (
-    <main className="flex min-h-screen flex-col bg-[var(--kv-bg)]">
+    <main className="flex min-h-screen flex-col bg-white">
+      <img src="/kv-header.jpg" alt="E-SPORTS존 위닝" className="block h-auto w-full" onError={hide} />
       <div className="mx-auto w-full max-w-md px-4 py-5">
-        <div className="space-y-5 rounded-3xl bg-[var(--kv-card)] p-5 text-center text-[var(--kv-navy)] shadow-xl">
+        <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 text-center text-[var(--kv-navy)] shadow-xl">
           <h1 className="text-xl font-black">E-SPORTS존 위닝 대기표</h1>
           <div className="flex items-center justify-between border-b border-slate-200 pb-3">
             <p>현재 대기 <b className="text-2xl tabular-nums">{data?.waiting ?? "-"}</b>팀</p>
@@ -102,14 +103,14 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-3">
             <button type="button" onClick={load} className={`${btn} border-2 border-[var(--kv-accent)] ${t ? "" : "order-1"}`}>새로고침</button>
             {t ? (
-              <button type="button" onClick={cancel} className={`${btn} bg-[var(--kv-bg)] text-white`}>대기 취소</button>
+              <button type="button" onClick={cancel} className={`${btn} bg-[#006da9] text-white`}>대기 취소</button>
             ) : (
-              <button key="issue" type="submit" form="issue" disabled={!data || busy || !/^01[016789]-\d{3,4}-\d{4}$/.test(phone)} className={`${btn} order-2 bg-[var(--kv-bg)] text-white`}>번호표 발급</button>
+              <button key="issue" type="submit" form="issue" disabled={!data || busy || !/^01[016789]-\d{3,4}-\d{4}$/.test(phone)} className={`${btn} order-2 bg-[#006da9] text-white`}>번호표 발급</button>
             )}
           </div>
           {!t && data && (
             <form id="issue" onSubmit={issue} className="space-y-3 rounded-2xl bg-[color-mix(in_srgb,var(--kv-accent)_12%,white)] p-4 text-left">
-              <label className="block w-full text-center font-bold">휴대폰 번호
+              <label className="block font-bold">휴대폰 번호
                 <input required type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(format(e.target.value))} placeholder="010-0000-0000" className="mt-1 w-full rounded-xl border border-[var(--kv-accent)] p-4 text-xl" />
               </label>
               <p className="text-sm">순서 호출 후 미방문 시 안내 전화 외에는 다른 용도로 사용하지 않습니다.</p>
