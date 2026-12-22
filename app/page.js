@@ -83,7 +83,7 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen flex-col bg-[var(--kv-bg)]">
-      <img src="/kv-header.jpg" alt="E-SPORTS존 위닝" className="h-24 w-full object-cover sm:h-32" onError={hide} />
+      <img src="/kv-header.jpg" alt="E-SPORTS존 위닝" className="block h-auto w-full" onError={hide} />
       <div className="mx-auto w-full max-w-md px-4 py-5">
         <div className="space-y-5 rounded-3xl bg-[var(--kv-card)] p-5 text-center text-[var(--kv-navy)] shadow-xl">
           <h1 className="text-xl font-black">E-SPORTS존 위닝 대기표</h1>
@@ -125,7 +125,7 @@ export default function Home() {
           <p role="status" className="text-sm text-red-700">{msg}</p>
         </div>
       </div>
-      <img src="/kv-footer.jpg" alt="" className="mt-auto max-h-48 w-full object-contain" onError={hide} />
+      <img src="/kv-footer.jpg" alt="" className="mt-auto block h-auto w-full shrink-0" onError={hide} />
     </main>
   );
 }
